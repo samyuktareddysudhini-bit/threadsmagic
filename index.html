@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreadsMagic — Custom Outfit Visual Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            atelier: {
+              cream: '#FAF8F5',
+              sand: '#F2EDE4',
+              ink: '#1C1917',
+              muted: '#57534E',
+              gold: '#B48A4E',
+              border: '#E5DEC9'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid #D6D3D1;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="border-b border-atelier-border bg-white/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-atelier-ink text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-[#E5C697]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3m0 0c-2 0-3.5 1.5-3.5 3.5 0 1.4.8 2.6 2 3.2L6 20h12l-4.5-7.3c1.2-.6 2-1.8 2-3.2C15.5 7.5 14 6 12 6z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-2xl font-bold tracking-tight text-atelier-ink leading-none">
+            Threads<span class="text-atelier-gold italic">Magic</span>
+          </h1>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-atelier-muted mt-0.5">No-Key Outfit Illustration Studio</p>
+        </div>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 text-xs text-atelier-muted bg-atelier-sand/70 px-3 py-1.5 rounded-full border border-atelier-border">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>No API Key &bull; Public Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Controls -->
+      <section class="lg:col-span-6 bg-white rounded-2xl border border-atelier-border shadow-sm p-6 sm:p-7 space-y-6">
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-atelier-ink">Type Your Outfit &amp; Colors</h2>
+          <p class="text-sm text-atelier-muted mt-1">Describe the dress style and details, pick your colors, and generate an outfit illustration.</p>
+        </div>
+
+        <!-- 1. Dress Model & Requirements -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="dressModelInput" class="block text-xs font-bold uppercase tracking-wider text-atelier-ink">
+              1. Dress Model &amp; Requirements <span class="text-rose-600">*</span>
+            </label>
+            <button type="button" id="clearModelBtn" class="text-xs text-atelier-muted hover:text-atelier-ink underline">
+              Clear
+            </button>
+          </div>
+          <textarea
+            id="dressModelInput"
+            rows="4"
+            placeholder="Example: Floor-length silk evening gown with off-shoulder sweetheart neckline, fitted bodice, and flowing pleated skirt..."
+            class="w-full rounded-xl border border-stone-300 bg-atelier-cream/50 px-3.5 py-3 text-sm text-atelier-ink placeholder:text-stone-400 focus:border-atelier-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-atelier-gold/20 transition"
+          >Floor-length silk evening gown with off-shoulder sweetheart neckline, fitted bodice, and flowing pleated skirt</textarea>
+
+          <div class="pt-1 flex flex-wrap gap-1.5">
+            <button type="button" data-append="with intricate embroidery" class="detail-chip text-xs px-2.5 py-1 rounded-full bg-atelier-cream border border-atelier-border text-stone-700 hover:border-atelier-gold hover:bg-white transition">+ Embroidery</button>
+            <button type="button" data-append="with puff sleeves" class="detail-chip text-xs px-2.5 py-1 rounded-full bg-atelier-cream border border-atelier-border text-stone-700 hover:border-atelier-gold hover:bg-white transition">+ Puff sleeves</button>
+            <button type="button" data-append="with pleated skirt" class="detail-chip text-xs px-2.5 py-1 rounded-full bg-atelier-cream border border-atelier-border text-stone-700 hover:border-atelier-gold hover:bg-white transition">+ Pleats</button>
+            <button type="button" data-append="with gold border trim" class="detail-chip text-xs px-2.5 py-1 rounded-full bg-atelier-cream border border-atelier-border text-stone-700 hover:border-atelier-gold hover:bg-white transition">+ Border trim</button>
+          </div>
+        </div>
+
+        <!-- 2. Colors -->
+        <div class="space-y-3 pt-1 border-t border-atelier-border/70">
+          <label for="colorTextInput" class="block text-xs font-bold uppercase tracking-wider text-atelier-ink">
+            2. Colors <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="colorTextInput"
+            value="Burgundy Wine and Champagne Gold"
+            placeholder="Type colors (e.g. Emerald Green & Gold, Royal Blue, Pastel Pink)..."
+            class="w-full rounded-xl border border-stone-300 bg-atelier-cream/50 px-3.5 py-2.5 text-sm text-atelier-ink placeholder:text-stone-400 focus:border-atelier-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-atelier-gold/20 transition"
+          />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-atelier-cream/40">
+              <div class="flex items-center gap-2.5">
+                <input type="color" id="primaryColorPicker" value="#6B1D2F" class="w-9 h-9 rounded-lg shrink-0" />
+                <div>
+                  <span class="block text-xs font-semibold text-atelier-ink">Primary Color</span>
+                  <span id="primaryHexLabel" class="text-[11px] font-mono text-atelier-muted uppercase">#6B1D2F</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-atelier-cream/40">
+              <div class="flex items-center gap-2.5">
+                <input type="color" id="accentColorPicker" value="#D4AF37" class="w-9 h-9 rounded-lg shrink-0" />
+                <div>
+                  <span class="block text-xs font-semibold text-atelier-ink">Accent Color</span>
+                  <span id="accentHexLabel" class="text-[11px] font-mono text-atelier-muted uppercase">#D4AF37</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Notice -->
+        <div id="statusNote" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900"></div>
+
+        <!-- Generate Button -->
+        <button
+          id="generateBtn"
+          type="button"
+          class="w-full py-3.5 px-6 rounded-xl bg-atelier-ink hover:bg-stone-800 active:scale-[0.99] text-white font-semibold text-sm tracking-wide shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+        >
+          <span id="generateBtnText">Generate Outfit Image</span>
+        </button>
+      </section>
+
+      <!-- Right Preview -->
+      <section class="lg:col-span-6">
+        <div class="bg-white rounded-2xl border border-atelier-border shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-atelier-muted">ThreadsMagic Outfit Visual</span>
+            <span id="modeBadge" class="text-xs font-medium text-atelier-ink bg-atelier-sand px-2.5 py-0.5 rounded-full">
+              Ready
+            </span>
+          </div>
+
+          <div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-atelier-cream border border-atelier-border flex items-center justify-center">
+            <div id="emptyState" class="text-center px-6 max-w-sm">
+              <h3 class="font-serif text-xl font-semibold text-atelier-ink">Your Outfit Visual Will Appear Here</h3>
+              <p class="text-xs text-atelier-muted mt-1.5">
+                Click <strong class="text-atelier-ink">Generate Outfit Image</strong> to render the dress illustration from your requirements.
+              </p>
+            </div>
+
+            <div id="loadingState" class="hidden text-center px-6">
+              <div class="w-10 h-10 border-4 border-atelier-sand border-t-atelier-gold rounded-full animate-spin mx-auto mb-3"></div>
+              <p class="font-serif text-xl font-semibold text-atelier-ink">Sketching your outfit...</p>
+              <p class="text-xs text-atelier-muted mt-1">Shaping silhouette, sleeves, details, and colors</p>
+            </div>
+
+            <img
+              id="generatedImage"
+              alt="ThreadsMagic Outfit Illustration"
+              class="hidden w-full h-full object-cover"
+            />
+          </div>
+
+          <div id="resultBar" class="hidden mt-4 pt-3 border-t border-atelier-border flex items-center justify-between gap-3">
+            <p id="summaryText" class="text-xs text-atelier-muted truncate"></p>
+            <a
+              id="downloadLink"
+              download="threadsmagic-outfit.png"
+              class="px-4 py-2 rounded-lg bg-atelier-gold text-white text-xs font-semibold shrink-0 hover:opacity-90 transition"
+            >
+              Download
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-atelier-border py-4 text-center text-xs text-atelier-muted">
+    ThreadsMagic &bull; Public Outfit Visual Studio (No API Key)
+  </footer>
+
+  <script>
+    const dressModelInput = document.getElementById("dressModelInput");
+    const clearModelBtn = document.getElementById("clearModelBtn");
+    const colorTextInput = document.getElementById("colorTextInput");
+    const primaryColorPicker = document.getElementById("primaryColorPicker");
+    const primaryHexLabel = document.getElementById("primaryHexLabel");
+    const accentColorPicker = document.getElementById("accentColorPicker");
+    const accentHexLabel = document.getElementById("accentHexLabel");
+    const generateBtn = document.getElementById("generateBtn");
+    const generateBtnText = document.getElementById("generateBtnText");
+    const statusNote = document.getElementById("statusNote");
+    const modeBadge = document.getElementById("modeBadge");
+    const emptyState = document.getElementById("emptyState");
+    const loadingState = document.getElementById("loadingState");
+    const generatedImage = document.getElementById("generatedImage");
+    const resultBar = document.getElementById("resultBar");
+    const summaryText = document.getElementById("summaryText");
+    const downloadLink = document.getElementById("downloadLink");
+
+    const NAMED_COLORS = {
+      red: "#B91C1C", crimson: "#991B1B", maroon: "#6B1D2F", burgundy: "#6B1D2F",
+      wine: "#5C1626", pink: "#DB2777", rose: "#E11D48", blush: "#F9A8D4",
+      peach: "#FDBA74", orange: "#EA580C", coral: "#F97316", gold: "#D4AF37",
+      yellow: "#EAB308", champagne: "#E7D3A1", cream: "#F5EFE6", ivory: "#FAF7F2",
+      white: "#FFFFFF", black: "#18181B", charcoal: "#374151", grey: "#6B7280",
+      gray: "#6B7280", silver: "#CBD5E1", blue: "#1D4ED8", navy: "#1E3A8A",
+      royal: "#2563EB", sky: "#38BDF8", teal: "#0F766E", emerald: "#047857",
+      green: "#15803D", mint: "#6EE7B7", olive: "#4D7C0F", purple: "#7E22CE",
+      lavender: "#C084FC", violet: "#6D28D9", plum: "#581C87", brown: "#78350F",
+      tan: "#D2B48C", beige: "#E5D3B3"
+    };
+
+    clearModelBtn.addEventListener("click", () => {
+      dressModelInput.value = "";
+      dressModelInput.focus();
+    });
+
+    document.querySelectorAll(".detail-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const addText = chip.dataset.append;
+        const cur = dressModelInput.value.trim();
+        dressModelInput.value = cur ? `${cur}, ${addText}` : addText;
+        dressModelInput.focus();
+      });
+    });
+
+    primaryColorPicker.addEventListener("input", (e) => {
+      primaryHexLabel.textContent = e.target.value.toUpperCase();
+    });
+
+    accentColorPicker.addEventListener("input", (e) => {
+      accentHexLabel.textContent = e.target.value.toUpperCase();
+    });
+
+    function extractColorsFromText(text, fallbackPrimary, fallbackAccent) {
+      const lower = (text || "").toLowerCase();
+      const found = [];
+      for (const [name, hex] of Object.entries(NAMED_COLORS)) {
+        const regex = new RegExp(`\\b${name}\\b`, "i");
+        if (regex.test(lower) && !found.includes(hex)) {
+          found.push(hex);
+        }
+      }
+      return {
+        primary: found[0] || fallbackPrimary,
+        accent: found[1] || fallbackAccent
+      };
+    }
+
+    function shadeColor(hex, percent) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      const amt = Math.round(2.55 * percent);
+      const r = Math.min(255, Math.max(0, (num >> 16) + amt));
+      const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amt));
+      const b = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+      return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    function renderOutfitIllustration(modelText, colorText, pickerPrimary, pickerAccent) {
+      const lower = modelText.toLowerCase();
+      const palette = extractColorsFromText(colorText, pickerPrimary, pickerAccent);
+      const primary = palette.primary;
+      const accent = palette.accent;
+      const darkShade = shadeColor(primary, -22);
+      const lightShade = shadeColor(primary, 20);
+
+      const isMini = /\b(mini|short)\b/.test(lower);
+      const isMidi = /\b(midi|knee)\b/.test(lower);
+      const isLehenga = /\b(lehenga|choli|ghagra)\b/.test(lower);
+      const isSaree = /\b(saree|sari)\b/.test(lower);
+      const isAnarkali = /\b(anarkali|kurti|kurta)\b/.test(lower);
+      const isOffShoulder = /\b(off-shoulder|off shoulder|bardot)\b/.test(lower);
+      const isPuffSleeve = /\b(puff|puffed|balloon)\b/.test(lower);
+      const isSleeveless = /\b(sleeveless|strapless|tank|camisole)\b/.test(lower);
+      const isPleated = /\b(pleat|pleated|flared|a-line|aline|ruffle)\b/.test(lower);
+      const hasEmbroidery = /\b(embroider|embroidery|floral|motif|lace|zari|bead|sequin)\b/.test(lower);
+      const hasBorder = /\b(border|trim|hem|edge|ribbon|belt|waist)\b/.test(lower);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 1200;
+      const ctx = canvas.getContext("2d");
+
+      // Soft studio backdrop
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      bgGrad.addColorStop(0, "#FAF8F5");
+      bgGrad.addColorStop(1, "#EDE5D8");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle floor shadow under dress
+      ctx.fillStyle = "rgba(28, 25, 23, 0.08)";
+      ctx.beginPath();
+      ctx.ellipse(450, 1055, 225, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dress fill gradient
+      const dressGrad = ctx.createLinearGradient(250, 260, 650, 1040);
+      dressGrad.addColorStop(0, lightShade);
+      dressGrad.addColorStop(0.5, primary);
+      dressGrad.addColorStop(1, darkShade);
+
+      const waistY = 515;
+      const hemY = isMini ? 760 : isMidi ? 895 : 1045;
+      const topSpread = isLehenga ? 110 : 92;
+      const bottomSpread = isLehenga ? 335 : isMini ? 205 : isMidi ? 255 : 295;
+
+      // Sleeves (unless sleeveless)
+      if (!isSleeveless) {
+        ctx.fillStyle = dressGrad;
+        ctx.strokeStyle = darkShade;
+        ctx.lineWidth = 3;
+
+        if (isPuffSleeve) {
+          // Left puff sleeve
+          ctx.beginPath();
+          ctx.moveTo(450 - topSpread + 12, isOffShoulder ? 355 : 315);
+          ctx.bezierCurveTo(260, 300, 235, 450, 315, 470);
+          ctx.lineTo(450 - topSpread + 18, 435);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Right puff sleeve
+          ctx.beginPath();
+          ctx.moveTo(450 + topSpread - 12, isOffShoulder ? 355 : 315);
+          ctx.bezierCurveTo(640, 300, 665, 450, 585, 470);
+          ctx.lineTo(450 + topSpread - 18, 435);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          // Left sleeve
+          ctx.beginPath();
+          ctx.moveTo(450 - topSpread + 10, isOffShoulder ? 355 : 315);
+          ctx.lineTo(315, isOffShoulder ? 475 : 455);
+          ctx.lineTo(348, isOffShoulder ? 495 : 475);
+          ctx.lineTo(450 - topSpread + 16, 420);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Right sleeve
+          ctx.beginPath();
+          ctx.moveTo(450 + topSpread - 10, isOffShoulder ? 355 : 315);
+          ctx.lineTo(585, isOffShoulder ? 475 : 455);
+          ctx.lineTo(552, isOffShoulder ? 495 : 475);
+          ctx.lineTo(450 + topSpread - 16, 420);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      // Bodice
+      ctx.fillStyle = dressGrad;
+      ctx.strokeStyle = darkShade;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (isOffShoulder) {
+        ctx.moveTo(450 - topSpread + 10, 355);
+        ctx.quadraticCurveTo(450, 385, 450 + topSpread - 10, 355);
+      } else {
+        ctx.moveTo(450 - topSpread + 15, 310);
+        ctx.quadraticCurveTo(450, 355, 450 + topSpread - 15, 310);
+      }
+      ctx.lineTo(450 + 78, waistY);
+      ctx.lineTo(450 - 78, waistY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Skirt / Gown / Lehenga / Anarkali
+      ctx.fillStyle = dressGrad;
+      ctx.beginPath();
+      ctx.moveTo(450 - 78, waistY);
+      ctx.bezierCurveTo(
+        450 - 135,
+        waistY + (hemY - waistY) * 0.35,
+        450 - bottomSpread * 0.85,
+        hemY - 90,
+        450 - bottomSpread,
+        hemY
+      );
+      ctx.quadraticCurveTo(450, hemY + 26, 450 + bottomSpread, hemY);
+      ctx.bezierCurveTo(
+        450 + bottomSpread * 0.85,
+        hemY - 90,
+        450 + 135,
+        waistY + (hemY - waistY) * 0.35,
+        450 + 78,
+        waistY
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Saree drape / pallu accent if requested
+      if (isSaree) {
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.88;
+        ctx.beginPath();
+        ctx.moveTo(450 - topSpread + 15, 315);
+        ctx.quadraticCurveTo(560, 560, 450 + bottomSpread * 0.72, hemY - 6);
+        ctx.lineTo(450 + bottomSpread * 0.42, hemY + 4);
+        ctx.quadraticCurveTo(510, 560, 450 - topSpread + 45, 325);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // Pleat / drape lines
+      const foldCount = isPleated ? 9 : 5;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.lineWidth = 2;
+      for (let i = 1; i < foldCount; i++) {
+        const ratio = i / foldCount;
+        const startX = 450 - 70 + ratio * 140;
+        const endX = 450 - bottomSpread + ratio * (bottomSpread * 2);
+        ctx.beginPath();
+        ctx.moveTo(startX, waistY + 8);
+        ctx.quadraticCurveTo((startX + endX) / 2, (waistY + hemY) / 2, endX, hemY - 6);
+        ctx.stroke();
+      }
+
+      // Waist / accent band
+      ctx.fillStyle = accent;
+      ctx.fillRect(450 - 82, waistY - 8, 164, 16);
+
+      // Hem border trim if requested or accent trim
+      if (hasBorder || isLehenga || isSaree || isAnarkali) {
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(450 - bottomSpread + 8, hemY - 8);
+        ctx.quadraticCurveTo(450, hemY + 14, 450 + bottomSpread - 8, hemY - 8);
+        ctx.stroke();
+      }
+
+      // Embroidery motifs if requested
+      if (hasEmbroidery) {
+        ctx.fillStyle = accent;
+        const motifPoints = [
+          [420, 380], [480, 380], [450, 420],
+          [395, 580], [450, 610], [505, 580],
+          [350, 720], [450, 745], [550, 720],
+          [300, 860], [450, 885], [600, 860]
+        ];
+        motifPoints.forEach(([mx, my]) => {
+          if (my < hemY - 25) {
+            ctx.beginPath();
+            ctx.arc(mx, my, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      // Minimalist hanger bar at top
+      ctx.strokeStyle = "#A8A29E";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(450, 175);
+      ctx.arc(450, 196, 20, Math.PI * 1.5, Math.PI * 0.2, false);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(450, 216);
+      ctx.lineTo(310, 285);
+      ctx.moveTo(450, 216);
+      ctx.lineTo(590, 285);
+      ctx.stroke();
+
+      // Bottom title bar inside image
+      ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+      ctx.fillRect(48, 1085, canvas.width - 96, 72);
+      ctx.fillStyle = "#1C1917";
+      ctx.font = "bold 22px Georgia, serif";
+      ctx.fillText("ThreadsMagic", 70, 1128);
+      ctx.fillStyle = "#57534E";
+      ctx.font = "18px sans-serif";
+      const label = `${colorText || primary} • ${modelText}`.slice(0, 56);
+      ctx.fillText(label, 250, 1128);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function handleGenerate() {
+      const modelText = dressModelInput.value.trim();
+      const colorText = colorTextInput.value.trim();
+      const primaryHex = primaryColorPicker.value;
+      const accentHex = accentColorPicker.value;
+
+      if (!modelText) {
+        statusNote.textContent = "Please type your dress model and requirements first.";
+        statusNote.classList.remove("hidden");
+        dressModelInput.focus();
+        return;
+      }
+
+      if (!colorText && !primaryHex) {
+        statusNote.textContent = "Please type your desired colors.";
+        statusNote.classList.remove("hidden");
+        colorTextInput.focus();
+        return;
+      }
+
+      statusNote.classList.add("hidden");
+      generateBtn.disabled = true;
+      generateBtnText.textContent = "Generating...";
+      emptyState.classList.add("hidden");
+      generatedImage.classList.add("hidden");
+      resultBar.classList.add("hidden");
+      loadingState.classList.remove("hidden");
+      modeBadge.textContent = "Rendering...";
+
+      setTimeout(() => {
+        const imgSrc = renderOutfitIllustration(
+          modelText,
+          colorText || primaryHex,
+          primaryHex,
+          accentHex
+        );
+        generatedImage.src = imgSrc;
+        generatedImage.classList.remove("hidden");
+        resultBar.classList.remove("hidden");
+        summaryText.textContent = `${modelText} | Colors: ${colorText || primaryHex}`;
+        downloadLink.href = imgSrc;
+        modeBadge.textContent = "Outfit Image Ready";
+        loadingState.classList.add("hidden");
+        generateBtn.disabled = false;
+        generateBtnText.textContent = "Generate Outfit Image";
+      }, 250);
+    }
+
+    generateBtn.addEventListener("click", handleGenerate);
+  </script>
+</body>
+</html>
